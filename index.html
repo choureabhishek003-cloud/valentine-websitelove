@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Rennu ❤️</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    font-family:'Segoe UI',sans-serif;
+    background:url('bear.gif') center/cover no-repeat;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+}
+
+.container{
+    text-align:center;
+    color:#fff;
+    backdrop-filter:blur(4px);
+    padding:20px;
+    border-radius:20px;
+}
+
+h1{
+    font-size:40px;
+    animation:pulse 1.5s infinite;
+}
+
+button{
+    padding:14px 28px;
+    font-size:18px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    margin:10px;
+}
+
+.yes{background:#ff006e;color:#fff;}
+.no,.avoid{
+    background:#fff;
+    color:#ff006e;
+    position:relative;
+}
+
+.section{display:none;}
+
+.option{
+    display:block;
+    margin:12px auto;
+    width:220px;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1)}
+    50%{transform:scale(1.1)}
+    100%{transform:scale(1)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- STAGE 1 -->
+<div id="stage1">
+    <h1>Rennu ❤️😘</h1>
+    <button class="yes" id="yesBtn">YES 💘</button>
+    <button class="no" id="noBtn">NO 💔</button>
+</div>
+
+<!-- STAGE 2 -->
+<div class="section" id="stage2">
+    <p>
+        Pyaar hai, batana zaroori nahi,<br>
+        Tum saath ho, bas itna kaafi hai,<br>
+        Tumhari maujoodgi hi meri zindagi hai ❤️
+    </p>
+    <img src="hug.gif" width="220"><br>
+    <button class="yes" id="nextBtn">NEXT ➡️</button>
+</div>
+
+<!-- STAGE 3 -->
+<div class="section" id="stage3">
+    <h2>Kya karna pasand karoge? 💖</h2>
+
+    <button class="yes option">😘 Kiss</button>
+    <button class="yes option">🤗 Hug</button>
+    <button class="yes option">💞 Sab Kuch</button>
+    <button class="avoid option" id="avoidBtn">❌ Kuch Nahi</button>
+</div>
+
+</div>
+
+<script>
+const noBtn=document.getElementById("noBtn");
+const avoidBtn=document.getElementById("avoidBtn");
+
+function move(el){
+    const x=Math.random()*(window.innerWidth-150);
+    const y=Math.random()*(window.innerHeight-150);
+    el.style.position="absolute";
+    el.style.left=x+"px";
+    el.style.top=y+"px";
+}
+
+noBtn.addEventListener("mouseover",()=>move(noBtn));
+noBtn.addEventListener("click",()=>move(noBtn));
+
+if(avoidBtn){
+    avoidBtn.addEventListener("mouseover",()=>move(avoidBtn));
+    avoidBtn.addEventListener("click",()=>move(avoidBtn));
+}
+
+document.getElementById("yesBtn").onclick=()=>{
+    stage1.style.display="none";
+    stage2.style.display="block";
+};
+
+document.getElementById("nextBtn").onclick=()=>{
+    stage2.style.display="none";
+    stage3.style.display="block";
+};
+</script>
+
+</body>
+</html>
